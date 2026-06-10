@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今天 Emily 听劝了吗？｜恋爱脑暴雪生存实录</title>
+  <style>
+    :root {
+      --bg0: #08111f;
+      --bg1: #0f2138;
+      --card: rgba(255,255,255,0.105);
+      --card2: rgba(255,255,255,0.16);
+      --line: rgba(255,255,255,0.22);
+      --text: #f6fbff;
+      --muted: #b7c7d9;
+      --blue: #78d8ff;
+      --pink: #ff79a9;
+      --gold: #ffd26e;
+      --green: #8df2c2;
+      --red: #ff6969;
+      --violet: #c29cff;
+      --shadow: 0 24px 70px rgba(0,0,0,.38);
+      --radius: 28px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(120,216,255,.26), transparent 34%),
+        radial-gradient(circle at 82% 8%, rgba(255,121,169,.18), transparent 34%),
+        linear-gradient(145deg, #07111e 0%, #0d1d33 48%, #13243d 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.72) 0 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(255,255,255,.38) 0 1px, transparent 1.2px);
+      background-size: 90px 90px, 130px 130px;
+      animation: snow 26s linear infinite;
+      opacity: .52;
+    }
+    body::after { animation-duration: 42s; opacity: .25; filter: blur(.5px); }
+    @keyframes snow { from { transform: translateY(-5%); } to { transform: translateY(13%); } }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(8,17,31,.72);
+      border-bottom: 1px solid rgba(255,255,255,.11);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 18px;
+    }
+    .brand { display:flex; align-items:center; gap: 12px; font-weight: 800; letter-spacing: .5px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 16px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(120,216,255,.95), rgba(255,121,169,.95));
+      box-shadow: 0 10px 34px rgba(120,216,255,.20);
+    }
+    .navlinks { display:flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .navlinks a, .miniBtn {
+      color: var(--muted); text-decoration: none; padding: 9px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
+      background: rgba(255,255,255,.045);
+      transition: .18s ease;
+      cursor: pointer;
+    }
+    .navlinks a:hover, .miniBtn:hover { color: var(--text); transform: translateY(-1px); background: rgba(255,255,255,.1); }
+
+    .hero { padding: 62px 0 34px; }
+    .heroGrid { display:grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: stretch; }
+    .heroCopy, .heroArt, .panel, .gameCard, .rulesCard, .aboutCard {
+      border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.075));
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+    .heroCopy { padding: 38px; position: relative; overflow: hidden; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; color:#07111e; background: var(--gold); border-radius:999px; padding:8px 12px; font-weight:800;
+      box-shadow: 0 10px 30px rgba(255,210,110,.2);
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 84px); line-height: .96; margin: 0 0 18px; letter-spacing: -3px; }
+    .subtitle { color: #d6e4f4; font-size: clamp(17px, 2.2vw, 23px); line-height: 1.72; max-width: 780px; margin: 0 0 26px; }
+    .heroActions { display:flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+    .primary, .secondary {
+      border: 0; border-radius: 18px; padding: 15px 19px; font-weight: 850; cursor: pointer;
+      transition: transform .18s ease, filter .18s ease, background .18s ease;
+    }
+    .primary { color:#08111f; background: linear-gradient(135deg, var(--blue), var(--green)); box-shadow: 0 15px 34px rgba(120,216,255,.20); }
+    .secondary { color: var(--text); background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.18); }
+    .primary:hover, .secondary:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .tiny { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .tagrow { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .tag { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.07); padding: 9px 11px; border-radius: 999px; color: #d7e8fb; font-size: 13px; }
+
+    .heroArt { min-height: 520px; position: relative; overflow: hidden; padding: 26px; }
+    .road {
+      position: absolute; left: 10%; right: 10%; bottom: -12%; height: 56%;
+      background: linear-gradient(90deg, transparent 0 23%, rgba(230,245,255,.12) 23% 25%, transparent 25% 48%, rgba(230,245,255,.15) 48% 52%, transparent 52% 75%, rgba(230,245,255,.12) 75% 77%, transparent 77%),
+                  linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.12));
+      clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 30px 35px rgba(0,0,0,.25));
+    }
+    .ditch {
+      position:absolute; left:8%; bottom:7%; width: 38%; height: 20%; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,.33), rgba(255,255,255,.05) 55%, transparent 70%);
+      transform: rotate(-7deg);
+    }
+    .car {
+      position:absolute; left:16%; bottom:17%; width: 195px; height: 88px; border-radius: 28px 34px 20px 20px;
+      background: linear-gradient(150deg, #ef486f, #b62242 62%, #681626);
+      transform: rotate(-10deg);
+      box-shadow: 0 30px 50px rgba(0,0,0,.42);
+    }
+    .car::before { content:""; position:absolute; left:35px; top:-28px; width:98px; height:43px; border-radius: 35px 35px 4px 4px; background: linear-gradient(135deg, rgba(210,245,255,.72), rgba(80,150,190,.45)); border:2px solid rgba(255,255,255,.3); }
+    .wheel { position:absolute; bottom:-12px; width:38px; height:38px; border-radius:50%; background:#07111e; border:7px solid #2c4058; }
+    .wheel.one { left:28px; } .wheel.two { right:28px; }
+    .phoneBubble, .chatBubble, .warningBubble, .trainBubble {
+      position:absolute; border:1px solid rgba(255,255,255,.18); background: rgba(10,24,42,.72); backdrop-filter: blur(14px); border-radius:22px; padding: 14px 16px; box-shadow: 0 16px 36px rgba(0,0,0,.24);
+    }
+    .phoneBubble { right: 9%; top: 10%; width: 215px; }
+    .chatBubble { left: 7%; top: 10%; width: 235px; }
+    .warningBubble { right: 11%; bottom: 25%; width: 230px; }
+    .trainBubble { left: 13%; bottom: 38%; width: 220px; }
+    .bubbleTitle { font-weight: 900; margin-bottom: 7px; }
+    .bubbleText { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .meters { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin-top: 20px; }
+    .meter { padding: 14px; border-radius: 20px; background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.12); }
+    .meter strong { display:block; font-size: 20px; margin-top: 6px; }
+
+    section { padding: 34px 0; }
+    .sectionTitle { display:flex; justify-content:space-between; align-items:end; gap: 18px; margin-bottom: 16px; }
+    .sectionTitle h2 { font-size: clamp(26px, 4vw, 46px); letter-spacing: -1.4px; margin: 0; }
+    .sectionTitle p { color:var(--muted); max-width: 630px; line-height: 1.7; margin: 0; }
+
+    .rules { display:grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .rulesCard { padding: 22px; box-shadow: none; }
+    .rulesCard h3 { margin: 0 0 10px; font-size: 20px; }
+    .rulesCard p { color:var(--muted); line-height:1.75; margin:0; }
+
+    .gameLayout { display:grid; grid-template-columns: 340px 1fr; gap: 18px; align-items:start; }
+    .panel { padding: 18px; box-shadow: none; position: sticky; top: 88px; }
+    .statusHeader { display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-bottom: 14px; }
+    .dayPill { color:#07111e; background: var(--green); border-radius:999px; padding:8px 11px; font-weight:900; }
+    .stat { margin: 14px 0; }
+    .statTop { display:flex; justify-content:space-between; color:#e8f4ff; font-weight:800; font-size:14px; margin-bottom:7px; }
+    .bar { height: 11px; background: rgba(255,255,255,.11); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.08); }
+    .fill { height:100%; width:50%; border-radius:999px; transition: width .45s ease; }
+    .safety { background: linear-gradient(90deg, var(--blue), var(--green)); }
+    .love { background: linear-gradient(90deg, #ffc0d5, var(--pink)); }
+    .sense { background: linear-gradient(90deg, #e4e9ff, var(--violet)); }
+    .kind { background: linear-gradient(90deg, #ffe3a0, var(--gold)); }
+    .risk { background: linear-gradient(90deg, #ffb3a7, var(--red)); }
+    .achievements { display:flex; gap: 7px; flex-wrap:wrap; margin-top: 14px; }
+    .ach { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); color: var(--muted); padding: 8px 9px; border-radius: 999px; font-size: 12px; }
+    .ach.on { color:#08111f; background: var(--gold); border-color: transparent; font-weight: 900; }
+
+    .gameCard { padding: 26px; min-height: 610px; box-shadow: none; }
+    .sceneTop { display:flex; justify-content:space-between; gap: 16px; align-items:flex-start; flex-wrap:wrap; margin-bottom: 10px; }
+    .sceneMeta { color: var(--blue); font-weight: 900; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+    .sceneTitle { font-size: clamp(28px,4.2vw,52px); letter-spacing: -1.4px; margin: 8px 0 14px; line-height:1.04; }
+    .weather { display:flex; gap: 8px; flex-wrap:wrap; }
+    .weather span { border: 1px solid rgba(255,255,255,.15); color:#dcecff; background: rgba(255,255,255,.07); border-radius:999px; padding: 8px 10px; font-size: 13px; }
+    .story { color:#e4effa; line-height:1.95; font-size: 17px; margin: 18px 0 20px; }
+    .quoteBox { border-left: 3px solid var(--pink); padding: 12px 14px; border-radius: 12px; background: rgba(255,121,169,.09); color:#ffe7ef; line-height:1.7; margin: 18px 0; }
+    .choices { display:grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 20px; }
+    .choice {
+      text-align:left; min-height: 158px; padding: 18px; border-radius: 24px; color: var(--text); border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.075);
+      cursor:pointer; transition:.18s ease; position: relative; overflow: hidden;
+    }
+    .choice::after { content:""; position:absolute; inset:auto -20% -60% 18%; height:90%; border-radius:50%; background: rgba(120,216,255,.08); transform: rotate(-12deg); }
+    .choice:hover { transform: translateY(-3px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+    .choice.selected { transform: translateY(-3px); background: rgba(120,216,255,.16); border-color: rgba(120,216,255,.78); box-shadow: 0 18px 42px rgba(120,216,255,.14); }
+    .choice h4 { position: relative; z-index: 2; margin:0 0 8px; font-size: 18px; }
+    .choice p { position: relative; z-index: 2; margin:0; color:var(--muted); line-height:1.62; font-size: 14px; }
+    .choice .impact { position: relative; z-index: 2; display:flex; gap: 6px; flex-wrap:wrap; margin-top: 12px; }
+    .delta { font-size: 12px; border-radius:999px; padding: 5px 7px; background: rgba(255,255,255,.11); color:#e9f5ff; }
+    .delta.good { color:#08111f; background: var(--green); font-weight:900; }
+    .delta.bad { color:#fff; background: rgba(255,105,105,.8); }
+    .delta.neutral { color: var(--muted); background: rgba(255,255,255,.07); }
+    .afterAction { margin-top: 18px; padding: 16px; border-radius: 22px; background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.14); display:none; }
+    .afterAction.show { display:block; animation: pop .28s ease; }
+    @keyframes pop { from { transform: translateY(6px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+    .afterAction h4 { margin:0 0 7px; }
+    .afterAction p { margin:0; color:var(--muted); line-height:1.75; }
+    .nextRow { display:none; margin-top: 16px; justify-content: flex-end; gap: 12px; }
+    .nextRow.show { display:flex; }
+
+    .logBox { margin-top: 18px; padding: 18px; border-radius: 24px; background: rgba(0,0,0,.16); border: 1px solid rgba(255,255,255,.10); }
+    .logBox h3 { margin:0 0 10px; }
+    .logList { display:grid; gap: 10px; max-height: 280px; overflow:auto; padding-right:6px; }
+    .logItem { color:var(--muted); line-height:1.55; border-bottom:1px dashed rgba(255,255,255,.12); padding-bottom:8px; }
+    .logItem strong { color:var(--text); }
+
+    .aboutCard { padding: 26px; box-shadow: none; }
+    .aboutGrid { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .aboutCard p, .aboutCard li { color: var(--muted); line-height:1.8; }
+    .aboutCard ul { margin: 12px 0 0; padding-left: 20px; }
+    .footer { padding: 38px 0 60px; color:var(--muted); text-align:center; line-height:1.7; }
+
+    .modalMask { position: fixed; inset:0; z-index: 100; display:none; place-items:center; background: rgba(0,0,0,.62); backdrop-filter: blur(12px); padding: 20px; }
+    .modalMask.show { display:grid; }
+    .modal { width:min(980px,100%); max-height: 88vh; overflow:auto; border-radius: 30px; background: linear-gradient(180deg, rgba(18,38,64,.98), rgba(8,17,31,.98)); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 40px 100px rgba(0,0,0,.55); padding: 26px; }
+    .modal .endingNo { color:var(--gold); font-weight:900; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+    .modal h2 { font-size: clamp(34px, 5vw, 58px); margin: 8px 0 12px; letter-spacing:-1.5px; line-height:1.02; }
+    .modal p { color:#d7e6f5; line-height:1.85; }
+    .finalStats { display:grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 18px 0; }
+    .finalStat { background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 13px; }
+    .finalStat span { color:var(--muted); font-size: 13px; display:block; }
+    .finalStat strong { font-size: 24px; display:block; margin-top:4px; }
+    .sampleEssay { margin-top: 18px; padding: 18px; border-radius: 22px; background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.14); }
+    .sampleEssay h3 { margin: 0 0 10px; font-size: 18px; }
+    .sampleEssay p { color:#e8f3ff; line-height:1.9; margin: 12px 0 0; }
+    .sampleEssay .essayHint { color: var(--muted); font-size: 13px; line-height:1.7; }
+    .modalActions { display:flex; justify-content:flex-end; gap: 12px; flex-wrap:wrap; margin-top: 16px; }
+
+    @media (max-width: 920px) {
+      .heroGrid, .gameLayout, .aboutGrid { grid-template-columns: 1fr; }
+      .panel { position: relative; top:auto; }
+      .heroArt { min-height: 430px; }
+      .rules { grid-template-columns: 1fr; }
+      .choices { grid-template-columns: 1fr; }
+      .meters, .finalStats { grid-template-columns: repeat(2,1fr); }
+      .chatBubble, .phoneBubble, .warningBubble, .trainBubble { transform: scale(.86); transform-origin: center; }
+    }
+    @media (max-width: 560px) {
+      .heroCopy { padding: 26px; }
+      .nav { align-items:flex-start; flex-direction: column; padding: 14px 0; }
+      h1 { letter-spacing: -1.8px; }
+      .meters, .finalStats { grid-template-columns: 1fr; }
+      .car { transform: scale(.78) rotate(-10deg); left: 7%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand"><div class="logo">❄️</div><div>恋爱脑 Emily 生存实录</div></div>
+      <nav class="navlinks">
+        <a href="#rules">规则</a>
+        <a href="#game">开始模拟</a>
+        <a href="#about">创作说明</a>
+        <button class="miniBtn" id="restartTop">重新开局</button>
+        <button class="miniBtn" id="clearSave">清空成就</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap heroGrid">
+        <div class="heroCopy">
+          <div class="eyebrow">2026 全国一卷英语读后续写非官方改编</div>
+          <h1>今天 Emily<br>听劝了吗？</h1>
+          <p class="subtitle">一款虚构的“恋爱脑暴雪生存模拟器”。你将扮演 Emily：一边想在圣诞节见到男友，一边被暴雪预警、家人劝阻、手机没信号、车陷沟里轮番教育。</p>
+          <div class="meters">
+            <div class="meter">剧情幕数<strong>10</strong></div>
+            <div class="meter">随机事件<strong>36+</strong></div>
+            <div class="meter">可达结局<strong>12</strong></div>
+            <div class="meter">隐藏成就<strong>9</strong></div>
+          </div>
+          <div class="tagrow">
+            <span class="tag">恋爱脑浓度检测</span>
+            <span class="tag">暴雪求生</span>
+            <span class="tag">结局范文生成</span>
+            <span class="tag">陌生人的善意</span>
+            <span class="tag">安全教育但好笑</span>
+          </div>
+          <div class="heroActions">
+            <button class="primary" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">开始：我要去多伦多！</button>
+            <button class="secondary" id="fastBad">一键恋爱脑开局</button>
+          </div>
+        </div>
+        <div class="heroArt" aria-label="暴雪中的校园续写游戏视觉图">
+          <div class="chatBubble"><div class="bubbleTitle">家庭群 99+</div><div class="bubbleText">妈：别开车！<br>朋友：坐火车！<br>Emily：我觉得我可以 beat it.</div></div>
+          <div class="phoneBubble"><div class="bubbleTitle">男友消息</div><div class="bubbleText">“路上小心。”<br>系统提示：恋爱脑浓度 +12%</div></div>
+          <div class="trainBubble"><div class="bubbleTitle">VIA Rail</div><div class="bubbleText">车票还剩 1 张。<br>理智系统正在拼命闪烁。</div></div>
+          <div class="warningBubble"><div class="bubbleTitle">暴雪警报</div><div class="bubbleText">能见度：约等于作文跑题后的阅卷老师耐心。</div></div>
+          <div class="road"></div><div class="ditch"></div><div class="car"><div class="wheel one"></div><div class="wheel two"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>游戏规则</h2>
+        </div>
+        <div class="rules">
+          <div class="rulesCard"><h3>① 每幕一个选择</h3><p>你会经历预警、出发、迷路、陷车、求助、坐火车、回收汽车等 10 幕。每次选择都会改写 Emily 的状态。</p></div>
+          <div class="rulesCard"><h3>② 五个指标结算</h3><p>安全值、恋爱脑、理智值、善意值、事故风险同时变化。选项用 + / ++ / +++ 与 - / -- / --- 表示强度，结算时会在对应范围内随机浮动。</p></div>
+          <div class="rulesCard"><h3>③ 12 种结局</h3><p>有“火车站清醒大女主”，也有“沟里圣诞特辑”；有满分续写，也有跑题炫技。你能不能让 Emily 既见到爱，也见到脑子？</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>开始模拟</h2>
+          <p>请选择 Emily 的每一步。温馨提示：在本系统里，“我觉得问题不大”通常是事故风险的同义词。</p>
+        </div>
+        <div class="gameLayout">
+          <aside class="panel">
+            <div class="statusHeader"><strong>Emily 当前状态</strong><span class="dayPill" id="dayPill">幕 01 / 10</span></div>
+            <div class="stat"><div class="statTop"><span>安全值</span><span id="vSafety">55</span></div><div class="bar"><div class="fill safety" id="bSafety"></div></div></div>
+            <div class="stat"><div class="statTop"><span>恋爱脑</span><span id="vLove">75</span></div><div class="bar"><div class="fill love" id="bLove"></div></div></div>
+            <div class="stat"><div class="statTop"><span>理智值</span><span id="vSense">28</span></div><div class="bar"><div class="fill sense" id="bSense"></div></div></div>
+            <div class="stat"><div class="statTop"><span>善意值</span><span id="vKind">18</span></div><div class="bar"><div class="fill kind" id="bKind"></div></div></div>
+            <div class="stat"><div class="statTop"><span>事故风险</span><span id="vRisk">42</span></div><div class="bar"><div class="fill risk" id="bRisk"></div></div></div>
+            <div class="achievements" id="achievements"></div>
+            <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+              <button class="secondary" id="restartSide">重新开局</button>
+              <button class="secondary" id="clearSaveSide">清空成就</button>
+            </div>
+          </aside>
+
+          <div>
+            <article class="gameCard">
+              <div class="sceneTop">
+                <div><div class="sceneMeta" id="sceneMeta">DAY 1 · Morning · Montreal</div><h3 class="sceneTitle" id="sceneTitle">暴雪预警与圣诞恋爱脑</h3></div>
+                <div class="weather" id="weatherTags"></div>
+              </div>
+              <p class="story" id="storyText"></p>
+              <div class="quoteBox" id="quoteBox"></div>
+              <div class="choices" id="choices"></div>
+              <div class="afterAction" id="afterAction"><h4 id="afterTitle"></h4><p id="afterText"></p></div>
+              <div class="nextRow" id="nextRow"><button class="primary" id="nextBtn">进入下一幕</button></div>
+            </article>
+            <div class="logBox">
+              <h3>本局小作文流水账</h3>
+              <div class="logList" id="logList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap aboutGrid">
+        <div class="aboutCard">
+          <h2 style="margin:0 0 12px;">创作说明</h2>
+          <p>本网页基于“Emily 圣诞前从 Montreal 开车去 Toronto 见男友，遭遇暴雪、车辆滑入沟中，被当地夫妇救助，之后坐火车并三天后取车”的读后续写材料改编。</p>
+          <p>它把原题中的核心冲突——“执意出发 vs 安全劝阻”“爱情期待 vs 现实风险”“陌生人善意 vs 自我反省”——做成了一个可玩的模拟器。</p>
+        </div>
+        <div class="aboutCard">
+          <h2 style="margin:0 0 12px;">不是标准答案</h2>
+          <ul>
+            <li>网页中的剧情、结局和数值均为虚构，不代表高考阅卷标准。</li>
+            <li>现实中遇到暴雪、封路、低温、无信号，应优先服从天气预警和当地救援安排。</li>
+            <li>真正的续写高分关键仍然是：情节合理、语言自然、主题升华克制、人物成长完整。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modalMask" id="modalMask">
+    <div class="modal">
+      <div class="endingNo" id="endingNo">结局 00 / 12</div>
+      <h2 id="endingTitle">结局标题</h2>
+      <p id="endingText"></p>
+      <div class="finalStats" id="finalStats"></div>
+      <p id="endingAdvice"></p>
+      <div class="sampleEssay" id="endingEssay"></div>
+      <div class="modalActions"><button class="secondary" id="closeModal">继续看看</button><button class="primary" id="restartModal">再来一局</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">© 虚构互动网页｜“恋爱脑 Emily”只是一个文学角色，不建议任何人在暴雪天用生命证明爱情。</div>
+  </footer>
+
+  <script>
+    const clamp = n => Math.max(0, Math.min(100, Math.round(n)));
+    const $ = id => document.getElementById(id);
+    const labels = { safety:'安全', love:'恋爱脑', sense:'理智', kind:'善意', risk:'风险' };
+    const metricOrder = ['safety','love','sense','kind','risk'];
+
+    const scenes = [
+      {
+        meta:'DAY 1 · Morning · Montreal', title:'暴雪预警与圣诞恋爱脑', weather:['暴雪预警','家人连环劝阻','男友滤镜启动'],
+        story:'圣诞节前几天，Emily 已经在脑内排练了 47 遍多伦多重逢：车门打开、雪花飘落、男友微笑、BGM 自动响起。与此同时，天气预报正在用冷冰冰的语气重复：icy roads, zero visibility, extremely dangerous。',
+        quote:'家庭群弹出最后通牒：“你可以恋爱，但不能把自己开成阅读理解材料。”',
+        choices:[
+          {title:'立刻改买火车票', desc:'爱情可以延期，命不能退票。先把自己安全运到 Toronto。', delta:{safety:18,love:-8,sense:20,kind:2,risk:-20}, flag:'earlyTrain', after:'Emily 盯着车钥匙沉默三秒，终于点开了火车票页面。恋爱脑没有消失，只是被暂时放进了行李箱。'},
+          {title:'“我觉得我能赶在暴雪前到”', desc:'经典高危台词。所有灾难故事都需要一个自信的开头。', delta:{safety:-12,love:15,sense:-14,risk:18}, flag:'ignoredWarning', after:'Emily 把围巾一绕，像所有故事开头里不听劝的人一样，获得了危险但很有戏剧性的出场。'},
+          {title:'先查路况和备用方案', desc:'继续想见男友，但把地图、救援电话、铁路时刻表都查清楚。', delta:{safety:10,love:3,sense:13,kind:0,risk:-9}, flag:'planned', after:'她没有放弃见面，但开始承认“浪漫”和“路线规划”并不冲突。阅卷老师暂时露出欣慰表情。'},
+          {title:'给男友发小作文：你看我多努力', desc:'把天气预警变成爱情证明，把风险包装成深情。', delta:{safety:-7,love:12,sense:-9,kind:-1,risk:11}, flag:'essayToBoyfriend', after:'男友回了三个字：路上小心。系统判定：信息量不足，但 Emily 已经脑补出一部长篇电影。'}
+        ]
+      },
+      {
+        meta:'DAY 1 · Afternoon · Packing', title:'后备箱里装什么？', weather:['气温下降','能见度变差','理智仍可抢救'],
+        story:'Emily 打开后备箱，发现里面有三样东西：一条薄毯、一包圣诞礼物，以及她对自己驾驶技术的迷之自信。车库门外，雪已经开始像英语续写里的环境描写一样铺垫主题。',
+        quote:'系统提示：薄毯不是加拿大暴雪求生套装，只是作文里让人物 trembling with cold 的道具。',
+        choices:[
+          {title:'补齐应急包', desc:'毯子、食物、水、充电宝、手电、铲子、反光标识，一个都不能少。', delta:{safety:18,love:-2,sense:16,kind:0,risk:-16}, flag:'emergencyKit', after:'Emily 的后备箱终于从“恋爱脑礼物盒”升级为“冬季驾驶最低配置”。'},
+          {title:'只带礼物和薄毯', desc:'仪式感拉满，生存感拉低。', delta:{safety:-10,love:9,sense:-10,risk:13}, flag:'thinBlanket', after:'她把礼物摆得很整齐，仿佛暴雪会因为圣诞包装纸而自动绕路。'},
+          {title:'把礼物改寄快递', desc:'人先到，礼物后到。爱情不需要后备箱爆仓。', delta:{safety:8,love:-4,sense:10,risk:-8}, flag:'shipGift', after:'Emily 终于意识到，圣诞礼物晚到一天不算悲剧，人晚到一辈子才算。'},
+          {title:'自拍发朋友圈：为爱奔赴', desc:'先把人设发出去，至于路况，交给命运和点赞。', delta:{safety:-6,love:13,sense:-7,risk:8}, flag:'postedRomance', after:'朋友圈 36 个赞，天气预警 0 个赞。Emily 选择相信前者。'}
+        ]
+      },
+      {
+        meta:'DAY 1 · Evening · Family Call', title:'最后一次听劝机会', weather:['亲友劝阻','铁路仍可用','车钥匙发烫'],
+        story:'出发前，妈妈、朋友和一个看起来很懂冬季驾驶的亲戚轮流打来电话。每个人都说：坐火车。Emily 觉得他们都不懂爱情，但他们确实比较懂天气。',
+        quote:'朋友：“你男友不会跑，但你的车可能会滑。”',
+        choices:[
+          {title:'接受建议，换乘火车', desc:'把“我一定要去”改成“我安全地去”。', delta:{safety:20,love:-6,sense:18,kind:4,risk:-22}, flag:'trainDecision', after:'Emily 发现，火车也能奔赴爱情，而且不需要她亲自和冰面谈判。'},
+          {title:'嘴上答应，实际照开', desc:'表面乖巧，内心：他们只是过度担心。', delta:{safety:-14,love:12,sense:-16,kind:-4,risk:18}, flag:'fakeAgree', after:'Emily 获得称号：选择性听劝大师。家庭群获得称号：预言家。'},
+          {title:'让男友帮忙判断', desc:'把决定交给对方，看他是恋爱脑同伙还是现实主义队友。', delta:{safety:6,love:4,sense:7,kind:2,risk:-4}, flag:'askBoyfriend', after:'男友说：“我当然想见你，但我更希望你安全。”Emily 的恋爱脑出现短暂蓝屏。'},
+          {title:'拉黑天气预报十分钟', desc:'只要我看不见预警，预警就不存在。', delta:{safety:-12,love:10,sense:-15,risk:18}, flag:'blockedForecast', after:'天气预报没有消失，只是从手机屏幕移动到了现实世界。'}
+        ]
+      },
+      {
+        meta:'DAY 2 · Afternoon · Highway', title:'雪花开始接管方向盘', weather:['道路结冰','风声变大','地图开始沉默'],
+        story:'Emily 上路了。最初只是几片雪花，像作文里温柔的铺垫；很快，风开始嚎叫，车灯前只剩一片白。她想起家人的话，但此刻回头也并不容易。',
+        quote:'旁白：Before long, snowflakes turned into a fierce storm. 这句不是氛围组，是警告组。',
+        choices:[
+          {title:'找最近出口下高速', desc:'承认形势不对，先停在安全地点。', delta:{safety:16,love:-3,sense:17,kind:0,risk:-18}, flag:'exitHighway', after:'她把车速降下来，终于把“到达目的地”改成了“到达安全地点”。'},
+          {title:'继续开：都已经走一半了', desc:'沉没成本入侵驾驶座。', delta:{safety:-16,love:10,sense:-14,risk:20}, flag:'sunkCost', after:'系统提示：当“来都来了”出现在暴雪高速上，它通常不再是旅游文学，而是事故文学。'},
+          {title:'给 911 / 道路救援留信息', desc:'趁还有信号，先把位置和计划发出去。', delta:{safety:12,love:0,sense:12,kind:1,risk:-10}, flag:'sharedLocation', after:'她发出定位的那一刻，理智值像车内暖风一样缓慢升高。'},
+          {title:'打开音乐制造电影感', desc:'把危险场景剪成 MV。', delta:{safety:-8,love:9,sense:-8,risk:10}, flag:'bgm', after:'BGM 很感人，但轮胎不吃这一套。'}
+        ]
+      },
+      {
+        meta:'DAY 2 · Dusk · Whiteout', title:'零能见度：爱情滤镜也看不清路', weather:['whiteout','手机信号不稳','路面积雪'],
+        story:'风雪把世界擦成白纸，车轮在冰面上轻轻一滑。Emily 的心跳声比雨刷还快。她终于意识到：想见的人在 Toronto，但危险就在车窗外。',
+        quote:'系统提示：此处如果继续逞强，将自动生成“regret for not listening to others’ advice”。',
+        choices:[
+          {title:'靠边停车，等待救援信息', desc:'不硬撑，不乱开，打开危险警示灯。', delta:{safety:18,love:-2,sense:18,kind:0,risk:-16}, flag:'pulledOver', after:'车停下后，世界依然可怕，但至少不再由轮胎和冰面即兴发挥。'},
+          {title:'低速硬开，希望冲出去', desc:'把“希望”当作雪地胎。', delta:{safety:-18,love:9,sense:-15,risk:22}, flag:'hardDrive', after:'Emily 握紧方向盘。下一秒，车身开始用物理学反驳爱情。'},
+          {title:'向路边车辆求助', desc:'承认自己需要别人，这并不丢人。', delta:{safety:12,love:-1,sense:10,kind:8,risk:-8}, flag:'askedHelp', after:'她终于放下“我一个人可以”的设定。故事的温度开始从陌生人的车窗里透出来。'},
+          {title:'先给男友打电话哭一会儿', desc:'情绪真实，但不一定解决定位问题。', delta:{safety:-4,love:11,sense:-5,kind:0,risk:6}, flag:'cryCall', after:'电话接通两秒后断线。Emily 的眼泪获得了文学性，但没有获得信号。'}
+        ]
+      },
+      {
+        meta:'DAY 2 · Night · Ditch', title:'恭喜解锁：浅沟单人间', weather:['车辆陷沟','无信号','体温下降'],
+        story:'车滑出道路，掉进浅沟。手机没有信号，夜色越来越冷。Emily 把薄毯裹在身上，终于开始复盘：大家都劝我坐火车，我为什么非要给暴雪展示爱情？',
+        quote:'系统旁白：她没有别的选择，只能在漫长寒夜里等待。此处主题已经非常明显，请不要再写“她继续开车”。',
+        choices:[
+          {title:'保存电量，间歇取暖', desc:'少开手机，合理使用车内热源，避免耗尽资源。', delta:{safety:14,love:-4,sense:16,kind:0,risk:-13}, flag:'batterySave', after:'Emily 学会把电量留给求救，而不是留给“我好想你”的第十八条消息。'},
+          {title:'一直给男友发消息', desc:'没有信号，但有执念。', delta:{safety:-9,love:13,sense:-10,risk:12}, flag:'spamBoyfriend', after:'消息全部转圈。Emily 看着发送失败，像看着自己的判断力。'},
+          {title:'写下反思：我不该忽视劝告', desc:'在最冷的夜里，人物成长开始发芽。', delta:{safety:4,love:-5,sense:14,kind:2,risk:-3}, flag:'reflection', after:'她在备忘录里写：Love is worth chasing, but never at the expense of safety. 阅卷老师轻轻点头。'},
+          {title:'幻想男友骑雪橇来救我', desc:'浪漫，但地理和天气都不同意。', delta:{safety:-7,love:12,sense:-12,risk:8}, flag:'fantasyRescue', after:'一阵风吹过，雪橇没有出现，倒是车窗结霜更厚了。'}
+        ]
+      },
+      {
+        meta:'DAY 3 · Early Morning · Local Couple', title:'陌生人敲响车窗', weather:['天微亮','好心夫妇出现','热饮到账'],
+        story:'清晨，一对当地夫妇发现了她的车。他们快步走来，帮她从冰冷的车里爬出来，递上热饮，语气温柔得像续写里必须出现的“kindness of strangers”。',
+        quote:'妻子说：“先出来暖暖，车的事之后再说。”Emily 第一次觉得，陌生人的善意比恋爱滤镜更像圣诞奇迹。',
+        choices:[
+          {title:'接受帮助并真诚道谢', desc:'从“我必须独自奔赴”切换到“我可以被帮助”。', delta:{safety:16,love:-3,sense:12,kind:20,risk:-14}, flag:'acceptedHelp', after:'热饮握在手里，Emily 的手指慢慢恢复知觉。她也第一次承认：自己昨晚真的很危险。'},
+          {title:'第一句话：我的车怎么办？', desc:'合理担心，但优先级略显离谱。', delta:{safety:2,love:4,sense:-2,kind:-5,risk:2}, flag:'carFirst', after:'夫妇对视一眼，决定先救人，再拯救这位同学的叙事重点。'},
+          {title:'请他们帮忙联系拖车和车站', desc:'把求助变成具体方案。', delta:{safety:12,love:-1,sense:14,kind:10,risk:-10}, flag:'towAndTrain', after:'丈夫查路况，妻子倒热茶。Emily 坐在壁炉边，终于从“被困角色”变回“能做决定的人”。'},
+          {title:'向他们讲述 800 字爱情故事', desc:'人家救你是善意，不是来听恋综复盘。', delta:{safety:2,love:10,sense:-5,kind:-3,risk:0}, flag:'loveMonologue', after:'夫妇礼貌微笑。壁炉噼啪作响，像在提醒她：主题不是男友，是成长。'}
+        ]
+      },
+      {
+        meta:'DAY 3 · Morning · Train Decision', title:'夫妇建议：坐火车去见男友', weather:['道路未清','火车可行','拖车排队'],
+        story:'夫妇建议 Emily 坐火车去 Toronto，等道路清理后再回来取车。她犹豫了：车还在沟里，礼物还在车里，但男友也在等她。',
+        quote:'这是续写第一段开头后的关键选择：The couple suggested Emily take the train to meet her boyfriend.',
+        choices:[
+          {title:'听从建议，坐火车', desc:'安全抵达，也让故事自然衔接。', delta:{safety:20,love:4,sense:18,kind:8,risk:-22}, flag:'tookTrain', after:'Emily 终于明白，奔赴不是非要握着方向盘；有时候，坐上火车才是最成熟的浪漫。'},
+          {title:'坚持等拖车后继续开', desc:'刚从沟里出来，就准备二刷暴雪副本。', delta:{safety:-16,love:10,sense:-14,kind:-4,risk:21}, flag:'driveAgain', after:'系统震惊：你真的要在同一篇续写里让人物毫无成长吗？'},
+          {title:'先给男友打电话说明情况', desc:'沟通清楚，比硬撑更像爱情。', delta:{safety:9,love:5,sense:12,kind:3,risk:-7}, flag:'calledBoyfriend', after:'电话那头传来松了一口气的声音。Emily 忽然意识到，他想见的是活蹦乱跳的她，不是传奇车祸女主。'},
+          {title:'让夫妇替她做决定', desc:'暂时被吓懵了，但至少没继续逞强。', delta:{safety:12,love:-2,sense:4,kind:10,risk:-10}, flag:'delegated', after:'夫妇温和但坚定地把她送到车站。Emily 的自主性扣一点，安全值加很多。'}
+        ]
+      },
+      {
+        meta:'DAY 3 · Afternoon · Train to Toronto', title:'第一次发现火车也能有电影感', weather:['车厢温暖','窗外雪原','男友在站台'],
+        story:'火车穿过雪地，窗外一片白，车厢里却很暖。Emily 抱着夫妇给的保温杯，开始重新理解“到达”的意思：不是证明自己多勇敢，而是让爱你的人不用担心。',
+        quote:'如果这里写得好，阅卷老师会在心里自动配一句：For the first time, Emily understood that reaching someone you love means nothing if you do not arrive safely.',
+        choices:[
+          {title:'见到男友后先说“我错了”', desc:'人物成长明确，情感克制，主题落地。', delta:{safety:8,love:5,sense:15,kind:4,risk:-7}, flag:'apologized', after:'男友抱住她，没有责备。Emily 的眼泪终于不是恋爱脑滤镜，而是劫后余生的后怕。'},
+          {title:'把经历包装成浪漫冒险', desc:'故事刺激，但反思不够。', delta:{safety:-3,love:13,sense:-6,kind:0,risk:5}, flag:'romanticized', after:'男友听完沉默了。这个沉默大概值 6 分主题扣分。'},
+          {title:'给家人和夫妇报平安', desc:'补上责任链条，让所有担心她的人落地。', delta:{safety:9,love:-1,sense:12,kind:12,risk:-8}, flag:'reportedSafe', after:'家庭群终于从“你在哪”变成“到了就好”。Emily 第一次觉得听劝并不会显得不深情。'},
+          {title:'发朋友圈：暴雪也挡不住爱情', desc:'热度来了，脑子又走了。', delta:{safety:-4,love:12,sense:-9,kind:-1,risk:7}, flag:'postedBlizzardLove', after:'评论区有人问：所以你到底为什么不坐火车？Emily 选择暂时不回复。'}
+        ]
+      },
+      {
+        meta:'DAY 6 · Noon · Return for Car', title:'三天后，回来取车', weather:['道路放晴','拖车完成','谢意待发送'],
+        story:'三天后，Emily 回来取车。雪已经停了，路面被清理干净。那辆车虽然有些受损，却安静地停在那里，像一份没有打分的反思题。',
+        quote:'这是续写第二段开头后的关键时刻：Three days later, Emily came back to pick up her car.',
+        choices:[
+          {title:'带感谢卡和小礼物拜访夫妇', desc:'让善意有回声，让结尾有温度。', delta:{safety:5,love:0,sense:10,kind:18,risk:-6}, flag:'thankGift', after:'她把感谢卡递过去，声音有些发抖。夫妇笑着摆手，但 Emily 知道，这份善意会陪她很久。'},
+          {title:'只取车，赶紧回家', desc:'情节完整，但温度不足。', delta:{safety:2,love:1,sense:2,kind:-8,risk:-2}, flag:'justCar', after:'车是取回来了，但故事的余温像没写完一样散在风里。'},
+          {title:'承诺以后不忽视预警', desc:'主题升华稳定，不浮夸。', delta:{safety:8,love:-2,sense:16,kind:5,risk:-9}, flag:'promiseSafe', after:'Emily 看着清理后的公路，忽然明白：真正的成长不是再也不爱，而是学会安全地去爱。'},
+          {title:'让男友全程替她处理', desc:'恋爱脑售后服务，但人物成长打折。', delta:{safety:3,love:9,sense:-7,kind:-3,risk:0}, flag:'boyfriendHandles', after:'男友处理了拖车账单，Emily 处理了“我为什么还是没长大”的内心账单。'}
+        ]
+      }
+    ];
+
+
+
+    const branchScenes = {
+      rail: {
+        1: {
+          meta:'DAY 1 · Afternoon · Montreal Station Prep', title:'既然坐火车，行李就别再像自驾一样乱塞', weather:['火车票已买','短途去车站','暴雪尚未完全爆发'],
+          story:'Emily 已经把“自驾奔赴”改成了“坐火车抵达”。车钥匙还在桌上，但它现在只负责把她送到车站停车场，而不是陪她穿越暴雪高速。爱情没有被取消，只是交通工具换成了更像正常人的版本。',
+          quote:'系统提示：从这一刻起，本线不会再强行出现“高速白茫茫”“车滑进沟里”的剧情，除非 Emily 临时反悔。',
+          choices:[
+            {title:'轻装去车站，礼物随身', desc:'只带必要行李和礼物，把车停在车站停车场。', delta:{safety:14,love:1,sense:14,kind:0,risk:-14}, flag:'stationParking', after:'Emily 把行李整理成能上火车的样子。她忽然发现，理智并不妨碍圣诞节有仪式感。'},
+            {title:'补一份冬季应急包', desc:'即使只是去车站，也给车里放好毯子、食物和手电。', delta:{safety:16,love:-1,sense:16,kind:0,risk:-15}, flag:'emergencyKit', after:'她没有因为选择火车就完全无视天气。安全意识终于开始连续出现。'},
+            {title:'跟家人同步车次', desc:'把车次、到站时间、停车位置都发给家人。', delta:{safety:12,love:-2,sense:13,kind:4,risk:-10}, flag:'sharedLocation', after:'家庭群第一次从“别去！”变成“这样可以”。Emily 的理智值获得群聊认证。'},
+            {title:'开始怀疑：要不要还是开车？', desc:'看到火车可能晚点，又想把方向盘夺回来。', delta:{safety:-10,love:10,sense:-12,kind:-1,risk:13}, flag:'almostDriveAgain', after:'她盯着车钥匙，脑中闪过一个危险念头：也许我开快一点就行。系统立刻拉响警报。'}
+          ]
+        },
+        2: {
+          meta:'DAY 1 · Evening · Station Hall', title:'车站候车厅也可以很有圣诞感', weather:['列车晚点','候车厅温暖','家人终于放心一点'],
+          story:'Emily 把车停在车站停车场，拖着行李进了候车厅。外面的雪开始变密，玻璃门一开一合，寒风像在提醒她：幸好没有继续往高速上开。',
+          quote:'朋友发来消息：“看吧，坐火车也能奔赴爱情，而且比较像人类文明。”',
+          choices:[
+            {title:'耐心等车，顺便报平安', desc:'告诉家人和男友：我在车站，很安全。', delta:{safety:12,love:1,sense:15,kind:5,risk:-12}, flag:'reportedSafe', after:'男友回得很快：I am relieved. Emily 第一次觉得“让别人放心”也是爱情的一部分。'},
+            {title:'因为晚点开始暴躁', desc:'安全是安全了，但恋爱脑觉得全世界都在耽误拥抱。', delta:{safety:1,love:10,sense:-8,kind:-3,risk:3}, flag:'trainDelayMad', after:'她看着延误通知叹气。至少这一次，延误的是列车，不是人生。'},
+            {title:'给男友写一段成熟小作文', desc:'表达想念，也承认安全更重要。', delta:{safety:6,love:5,sense:12,kind:3,risk:-6}, flag:'matureMessage', after:'这条消息没有夸张的“为爱冒险”，只有一句很稳的：I want to arrive safely, because I want to see you well.'},
+            {title:'发朋友圈：我选择了火车', desc:'内容略像安全教育，但至少方向正确。', delta:{safety:4,love:3,sense:5,kind:0,risk:-3}, flag:'postedTrain', after:'评论区罕见地达成一致：这次 Emily 终于做了个正常选择。'}
+          ]
+        },
+        3: {
+          meta:'DAY 2 · Morning · Rail Platform', title:'暴雪来了，但方向盘不在你手里', weather:['whiteout outside','列车检修','站台广播反复响起'],
+          story:'第二天清晨，风雪几乎吞掉了站台尽头的信号灯。Emily 站在黄线后面，终于明白同样是“等待”，在车站等待和在沟里等待完全不是一个文学类型。',
+          quote:'广播提醒旅客注意安全。Emily 点点头，像是在补交昨天欠下的理智作业。',
+          choices:[
+            {title:'继续等待铁路安排', desc:'不擅自改路线，不因为焦虑做危险决定。', delta:{safety:14,love:-1,sense:16,kind:0,risk:-13}, flag:'waitedRail', after:'她把焦虑压下去，听从工作人员安排。剧情终于开始按安全逻辑推进。'},
+            {title:'找工作人员确认备选车次', desc:'主动解决问题，而不是原地脑补悲剧。', delta:{safety:11,love:0,sense:13,kind:2,risk:-9}, flag:'railBackup', after:'工作人员给了她备选方案。Emily 发现，成熟的人也会着急，但不会把着急变成乱来。'},
+            {title:'给男友连发十条“我快崩溃了”', desc:'情绪被看见了，车次没有变快。', delta:{safety:-1,love:9,sense:-6,kind:-1,risk:4}, flag:'spamBoyfriend', after:'男友温柔安慰她，但也提醒她别离开车站。恋爱脑被安抚，理智值小幅回升。'},
+            {title:'研究打车继续走', desc:'把火车线硬改回公路线，风险开始回魂。', delta:{safety:-14,love:9,sense:-14,kind:-2,risk:18}, flag:'taxiTemptation', after:'她在叫车软件里犹豫了半分钟。价格很高，风险更高，系统建议她把这个想法关掉。'}
+          ]
+        },
+        4: {
+          meta:'DAY 2 · Afternoon · Waiting Room', title:'陌生夫妇递来的热巧克力', weather:['候车厅满员','热饮出现','善意值上涨'],
+          story:'候车厅里坐着一对当地夫妇。他们注意到 Emily 又冷又紧张，便把一杯热巧克力递给她，还提醒她不要因为列车晚点就冒险改乘汽车。',
+          quote:'丈夫说：“The storm will pass. Do not put yourself on the road just to beat a delay.”',
+          choices:[
+            {title:'接受热饮并道谢', desc:'承认陌生人的善意，也承认自己需要被安慰。', delta:{safety:10,love:-2,sense:12,kind:18,risk:-10}, flag:'acceptedHelp', after:'热巧克力比任何“为爱冲锋”的口号都真实。Emily 的手暖了，脑子也暖了一点。'},
+            {title:'请他们帮忙看铁路通知', desc:'把慌乱变成具体行动。', delta:{safety:10,love:0,sense:14,kind:10,risk:-9}, flag:'towAndTrain', after:'夫妇帮她看清站台信息。Emily 发现，求助并不会显得软弱，只会显得她终于醒了。'},
+            {title:'向他们复盘自己差点自驾', desc:'把危险想法说出口，顺便被温柔纠正。', delta:{safety:7,love:-3,sense:11,kind:8,risk:-7}, flag:'reflection', after:'妻子听完轻声说：“幸好你没有。”这句话比任何批评都更让 Emily 后怕。'},
+            {title:'继续刷短视频转移焦虑', desc:'表面没事，内心仍然乱飘。', delta:{safety:-1,love:6,sense:-5,kind:-2,risk:4}, flag:'scrolling', after:'算法推给她三条暴雪事故新闻。Emily 默默退出，决定还是看列车屏幕。'}
+          ]
+        },
+        5: {
+          meta:'DAY 2 · Night · Train Carriage', title:'不是每个夜晚都要在沟里度过', weather:['列车缓慢前进','车厢温暖','窗外大雪'],
+          story:'夜里，列车终于开出。窗外的雪仍然凶猛，但 Emily 坐在温暖车厢里，听着铁轨声，突然有点庆幸：这场暴雪没有被她写成自驾灾难。',
+          quote:'系统提示：同样是暴雪夜，一个版本是 trembling with cold，另一个版本是 holding a paper cup by the window。差距来自选择。',
+          choices:[
+            {title:'给家人和男友报平安', desc:'把所有悬着的心放下来。', delta:{safety:10,love:2,sense:12,kind:8,risk:-9}, flag:'reportedSafe', after:'家庭群终于安静下来。Emily 第一次感受到：平安消息比浪漫宣言更有力量。'},
+            {title:'写下反思：安全地奔赴', desc:'主题升华提前出现，但不油腻。', delta:{safety:7,love:1,sense:15,kind:4,risk:-7}, flag:'reflection', after:'她在备忘录里写：Love is not weakened by caution. It becomes steadier because of it.'},
+            {title:'把火车晚点也写成爱情考验', desc:'恋爱脑没完全下线，只是坐上了公共交通。', delta:{safety:0,love:10,sense:-6,kind:0,risk:3}, flag:'romanticized', after:'她把窗外雪景拍得很美，但这次至少没有把自己拍进危险里。'},
+            {title:'睡一觉，别再脑补', desc:'休息是最朴素的理智。', delta:{safety:6,love:-2,sense:8,kind:0,risk:-5}, flag:'rested', after:'她靠在座位上睡着了。没有寒夜、没有沟、没有失联，只有迟到但安全的旅程。'}
+          ]
+        },
+        6: {
+          meta:'DAY 3 · Morning · Toronto Station', title:'男友在站台，不在急诊室', weather:['列车到站','拥抱到账','后怕补课'],
+          story:'第三天上午，Emily 抵达 Toronto。男友站在站台上，先是松了一口气，然后紧紧抱住她。这个拥抱没有暴雪公路那种刺激，但稳定得让人想哭。',
+          quote:'男友说：“I wanted to see you, but not at the cost of your safety.” Emily 这次真的听进去了。',
+          choices:[
+            {title:'先承认自己差点犯傻', desc:'人物成长清楚，感情表达也成熟。', delta:{safety:8,love:6,sense:14,kind:3,risk:-7}, flag:'apologized', after:'她没有把自己包装成勇敢女主，只说：I almost made a dangerous choice. 男友抱得更紧了。'},
+            {title:'感谢车站夫妇的提醒', desc:'把善意线补完整。', delta:{safety:5,love:0,sense:9,kind:12,risk:-5}, flag:'thankCoupleCall', after:'她给那对夫妇发了信息。对方只回：Enjoy Christmas, and travel safely.'},
+            {title:'把经历讲得像喜剧', desc:'可以好笑，但别把风险轻飘飘抹掉。', delta:{safety:-1,love:7,sense:-4,kind:0,risk:3}, flag:'romanticized', after:'男友笑了一下，又认真说：Next time, please choose safety first. 笑点被现实按住。'},
+            {title:'立刻规划回程也坐火车', desc:'不只这次听劝，而是形成习惯。', delta:{safety:11,love:1,sense:13,kind:1,risk:-10}, flag:'returnByTrain', after:'Emily 打开购票软件，像打开一个全新的世界：原来爱情也可以有往返票。'}
+          ]
+        },
+        7: {
+          meta:'DAY 3 · Afternoon · Christmas Table', title:'圣诞餐桌上的安全教育', weather:['室内温暖','家人放心','主题自然升华'],
+          story:'圣诞餐桌上，没有人嘲笑她一开始的冲动。大家只是听她讲完车站、暴雪和那对夫妇，然后轻轻说：幸好你选择了火车。',
+          quote:'Emily 忽然意识到，被爱不是有人等你冒险，而是有人希望你别冒险。',
+          choices:[
+            {title:'认真感谢每个劝她的人', desc:'亲友不是阻碍爱情，而是在保护她抵达爱情。', delta:{safety:7,love:1,sense:13,kind:10,risk:-7}, flag:'familyThanks', after:'她在家庭群发了很长一段感谢。妈妈回了一个拥抱表情，朋友回了一个“终于”。'},
+            {title:'只说“反正我到了”', desc:'结果安全，不代表过程值得复制。', delta:{safety:-2,love:8,sense:-7,kind:-3,risk:5}, flag:'noReflection', after:'餐桌安静了一秒。Emily 立刻意识到，这句话有点像作文结尾突然跑题。'},
+            {title:'把经历写进日记', desc:'把情节沉淀成成长。', delta:{safety:5,love:0,sense:12,kind:3,risk:-5}, flag:'reflection', after:'她写下：The safest road was not always the one I imagined, but the one others helped me choose.'},
+            {title:'给车站夫妇寄感谢卡', desc:'让陌生人的善意有回声。', delta:{safety:4,love:0,sense:8,kind:16,risk:-5}, flag:'thankGift', after:'感谢卡不贵，但很真诚。故事的温度终于有了回音。'}
+          ]
+        },
+        8: {
+          meta:'DAY 4 · Evening · Return Plan', title:'回程计划：不要把成长只用一次', weather:['天气转稳','返程可安排','理智持续在线'],
+          story:'假期还没结束，Emily 已经开始规划回程。以前她会说“到时候再看”，现在她会先查天气、车次和备选方案。成长不是一句结尾金句，而是一套新的行为模式。',
+          quote:'系统提示：如果人物只在结尾说一句“我学到了”，但下一秒继续乱来，阅卷老师不会相信。',
+          choices:[
+            {title:'继续坐火车回 Montreal', desc:'保持安全方案，不被侥幸心理反杀。', delta:{safety:12,love:-1,sense:14,kind:2,risk:-12}, flag:'returnByTrain', after:'Emily 把回程票买好，心里反而更踏实。爱情的余温没有被理智浇灭。'},
+            {title:'天气转好后再开车', desc:'可以，但要确认路况，不再赌天气。', delta:{safety:7,love:1,sense:9,kind:0,risk:-5}, flag:'promiseSafe', after:'她把“看心情”改成“看预警”。这是很小的改动，也是很大的进步。'},
+            {title:'让男友帮她一起查', desc:'把恋爱脑改造成双人安全规划。', delta:{safety:8,love:5,sense:10,kind:2,risk:-6}, flag:'askBoyfriend', after:'男友认真查路线，Emily 认真做笔记。恋爱脑第一次参与公共安全建设。'},
+            {title:'觉得这次没事，下次也没事', desc:'侥幸心理回来了，必须扣分。', delta:{safety:-8,love:7,sense:-10,kind:-1,risk:10}, flag:'luckyThinking', after:'系统冷冷提示：你安全不是因为你厉害，而是因为你这次选择了更安全的交通方式。'}
+          ]
+        },
+        9: {
+          meta:'DAY 6 · Noon · Station Parking', title:'三天后，回来取车', weather:['雪停了','停车场清理完毕','车还在原地'],
+          story:'三天后，Emily 回到 Montreal 车站停车场取车。车没有滑进沟，也没有受损，只是安静地停在雪后阳光里，像一个温和版本的反思题。',
+          quote:'如果这也算 “Three days later, Emily came back to pick up her car.”，那这大概是所有版本里维修费最低的一版。',
+          choices:[
+            {title:'取车前再次感谢夫妇和家人', desc:'把这次安全抵达归功于听劝，而不是运气。', delta:{safety:7,love:0,sense:12,kind:14,risk:-8}, flag:'thankGift', after:'她在停车场发出感谢消息。那对夫妇回了一个笑脸，家人回了三个感叹号。'},
+            {title:'检查车辆和回程天气', desc:'不因为没出事就放松基本流程。', delta:{safety:10,love:-1,sense:14,kind:2,risk:-10}, flag:'promiseSafe', after:'Emily 绕车一圈，又看了一眼天气预报。这不是夸张的成长，却很真实。'},
+            {title:'发动态：火车拯救恋爱脑', desc:'可以整活，但不要鼓励危险。', delta:{safety:3,love:5,sense:3,kind:0,risk:-1}, flag:'postedTrain', after:'评论区笑成一片。Emily 这次没有把危险写成浪漫，而是把清醒写成段子。'},
+            {title:'开始想下次自驾也行', desc:'剧情刚通关，侥幸心理就准备复活。', delta:{safety:-6,love:7,sense:-9,kind:-1,risk:9}, flag:'luckyThinking', after:'车门刚打开，系统又开始报警。Emily 叹气：好吧，下次先看预警。'}
+          ]
+        }
+      },
+      safeStop: {
+        5: {
+          meta:'DAY 2 · Night · Roadside Shelter', title:'没有掉进沟，但也别假装没事', weather:['临时避险','道路封闭','车停在安全处'],
+          story:'Emily 没有继续硬开。她把车停在一个临时开放的加油站/小镇避险点，外面依然是暴雪，里面却有灯、有热水，还有同样被困住的旅客。故事没有掉进沟里，但警告仍然足够响。',
+          quote:'系统提示：及时停下不是“情节不够刺激”，而是人物终于开始像正常人一样处理风险。',
+          choices:[
+            {title:'联系家人和男友报平安', desc:'先让别人知道她在哪里。', delta:{safety:12,love:1,sense:14,kind:6,risk:-12}, flag:'reportedSafe', after:'家庭群从报警模式降级为关心模式。Emily 的手机电量终于用在了正确的地方。'},
+            {title:'听从工作人员安排留宿', desc:'不抢路，不冒险，等待道路开放。', delta:{safety:16,love:-2,sense:16,kind:3,risk:-15}, flag:'safeShelter', after:'她坐在折叠椅上，第一次觉得“今晚不到”也不是世界末日。'},
+            {title:'找人拼车继续走', desc:'换了车不等于换了天气。', delta:{safety:-12,love:10,sense:-12,kind:-2,risk:15}, flag:'rideTemptation', after:'工作人员听完她的想法，表情像看到作文第二段突然穿越。'},
+            {title:'写下反思，承认自己冲动', desc:'人物成长开始但不需要掉沟证明。', delta:{safety:6,love:-4,sense:15,kind:3,risk:-6}, flag:'reflection', after:'她在备忘录里写：Stopping in time was not failure; it was the first sensible decision of the trip.'}
+          ]
+        },
+        6: {
+          meta:'DAY 3 · Early Morning · Shelter Couple', title:'避险点里的当地夫妇', weather:['天色微亮','热咖啡','陌生人帮忙'],
+          story:'清晨，一对当地夫妇注意到 Emily 独自坐在角落里。他们给她递来热咖啡，帮她看路况，还告诉她道路短时间内不会恢复，最稳妥的方式是把车留在这里，改乘火车去 Toronto。',
+          quote:'妻子说：“Your car is safe here. You should be safe too.”',
+          choices:[
+            {title:'接受帮助并真诚道谢', desc:'没有沟里的惊险，但善意依然成立。', delta:{safety:14,love:-2,sense:12,kind:18,risk:-12}, flag:'acceptedHelp', after:'Emily 接过热咖啡，觉得后怕慢慢浮上来。她差一点就把这份善意变成救援故事。'},
+            {title:'请他们帮忙查火车和停车安排', desc:'求助具体化，后续自然衔接。', delta:{safety:13,love:0,sense:15,kind:12,risk:-11}, flag:'towAndTrain', after:'夫妇帮她确认车可以暂时停放，车站也还有票。剧情逻辑终于丝滑了。'},
+            {title:'仍然惦记继续开车', desc:'避险点都到了，还在想二刷公路。', delta:{safety:-10,love:9,sense:-12,kind:-3,risk:14}, flag:'driveAgain', after:'丈夫沉默片刻，说：The road is closed. 这句比任何说教都有用。'},
+            {title:'给他们讲昨晚如何差点硬开', desc:'坦白冲动，也接受温柔提醒。', delta:{safety:6,love:-2,sense:10,kind:8,risk:-5}, flag:'reflection', after:'夫妇没有责备，只说她停下来是正确选择。Emily 忽然有点想哭。'}
+          ]
+        },
+        7: {
+          meta:'DAY 3 · Morning · Train Decision', title:'把车留在安全处，坐火车继续走', weather:['道路仍封','火车可行','停车已安排'],
+          story:'当地夫妇建议 Emily 把车暂时留在避险点或车站停车场，坐火车去 Toronto，等道路清理后三天再回来取车。这样既能见到男友，也不需要把续写写成事故报告。',
+          quote:'这才是本分支的关键句：The couple suggested Emily take the train to meet her boyfriend.',
+          choices:[
+            {title:'听从建议，坐火车', desc:'逻辑顺、风险低、主题稳。', delta:{safety:20,love:4,sense:18,kind:8,risk:-22}, flag:'tookTrain', after:'Emily 终于承认：方向盘不是奔赴爱情的唯一入口，火车票也可以通向圣诞节。'},
+            {title:'继续等路开后自驾', desc:'比硬开好一点，但还是把安全交给天气。', delta:{safety:-6,love:8,sense:-5,kind:-2,risk:9}, flag:'waitDrive', after:'夫妇没有强迫她，只是把列车时刻表又推近了一点。'},
+            {title:'先给男友打电话说明情况', desc:'让爱她的人参与安全决定。', delta:{safety:9,love:5,sense:12,kind:3,risk:-7}, flag:'calledBoyfriend', after:'男友立刻说：Take the train. Emily 听见这句话，心里最后一点逞强也松了。'},
+            {title:'让夫妇和工作人员一起安排', desc:'暂时慌乱，但不再乱来。', delta:{safety:12,love:-2,sense:5,kind:12,risk:-10}, flag:'delegated', after:'工作人员开了停车凭证，夫妇帮她确认车票。Emily 第一次觉得被安排也可以是被拯救。'}
+          ]
+        },
+        8: {
+          meta:'DAY 3 · Afternoon · Train to Toronto', title:'从避险点到站台，再到 Toronto', weather:['车厢温暖','道路仍封','男友等待'],
+          story:'火车穿过雪地，窗外依然白得刺眼。Emily 想到昨晚如果没有及时停下，也许此刻她不会坐在车厢里，而是在更糟糕的地方等待救援。',
+          quote:'她终于明白：真正的“赶到”不是快，而是安全地到。',
+          choices:[
+            {title:'见到男友后先说“我差点犯错”', desc:'人物成长明确，情绪真实。', delta:{safety:8,love:5,sense:15,kind:4,risk:-7}, flag:'apologized', after:'男友抱住她说：You stopped in time. That matters. Emily 的后怕终于落地。'},
+            {title:'给夫妇和家人报平安', desc:'把帮助链条闭合。', delta:{safety:9,love:-1,sense:12,kind:12,risk:-8}, flag:'reportedSafe', after:'消息发出去后，Emily 才真正放松。安全不只是自己的事。'},
+            {title:'把昨晚说成“还挺刺激”', desc:'危险没有发生，不代表危险不存在。', delta:{safety:-3,love:9,sense:-7,kind:-1,risk:5}, flag:'romanticized', after:'男友的笑容僵了一下。Emily 立刻补充：我知道，其实很危险。'},
+            {title:'规划三天后回来取车', desc:'把第二段开头自然接上。', delta:{safety:7,love:0,sense:12,kind:2,risk:-6}, flag:'pickupPlan', after:'她把停车地点、联系人和天气预报都记下来。三天后取车不再突兀。'}
+          ]
+        },
+        9: {
+          meta:'DAY 6 · Noon · Safe Parking Lot', title:'三天后，回来取车', weather:['道路放晴','车辆完好','谢意待发送'],
+          story:'三天后，Emily 回到避险点/车站停车场取车。车没有掉进沟里，只是在雪后阳光下落了一层薄薄的盐霜。它像是在提醒她：那晚最正确的事，就是及时停下。',
+          quote:'Three days later, Emily came back to pick up her car. 这一次，pick up 的不是事故残骸，而是一个更合理的后续。',
+          choices:[
+            {title:'带感谢卡回访夫妇', desc:'让善意有回声，也让结尾有温度。', delta:{safety:5,love:0,sense:10,kind:18,risk:-6}, flag:'thankGift', after:'Emily 把感谢卡递过去，说自己会记得这次及时停下的教训。'},
+            {title:'检查车况和路况再出发', desc:'把安全流程做完整。', delta:{safety:10,love:-1,sense:14,kind:2,risk:-10}, flag:'promiseSafe', after:'她不再只看目的地，而是先看路况。成长有时候就是多花三分钟。'},
+            {title:'只取车，赶紧回家', desc:'情节能闭合，但温度差一点。', delta:{safety:2,love:1,sense:2,kind:-8,risk:-2}, flag:'justCar', after:'车是取回来了，但故事差一点少了最重要的谢意。'},
+            {title:'承诺以后不忽视预警', desc:'主题升华稳定，不浮夸。', delta:{safety:8,love:-2,sense:16,kind:5,risk:-9}, flag:'promiseSafe', after:'她看着清理后的公路，明白真正的成长不是不再出发，而是学会何时停下。'}
+          ]
+        }
+      }
+    };
+
+
+    const alternativeScenes = {
+      roadReturn: {
+        8: {
+          meta:'DAY 3 · Afternoon · Cleared Road', title:'等路开后再走：这次不赌暴雪', weather:['道路短暂开放','低速行驶','导航重新上线'],
+          story:'Emily 没有坐上火车，而是一直等到道路临时开放后才重新出发。车速很慢，车内很安静。她终于知道，继续开车可以成立，但前提不是“我觉得没事”，而是路况、救援、天气都允许。',
+          quote:'系统提示：这不是最优解，但至少不是硬闯暴雪。人物逻辑勉强闭合，风险仍需扣分。',
+          choices:[
+            {title:'全程低速并持续报平安', desc:'既然选择开车，就把安全流程做到位。', delta:{safety:12,love:1,sense:14,kind:4,risk:-11}, flag:'reportedSafe', after:'她每到一个服务区就发定位。男友第一次觉得“慢一点”比“快一点”更浪漫。'},
+            {title:'承认自己其实该坐火车', desc:'没有选最佳方案，但反思仍然有效。', delta:{safety:6,love:-2,sense:16,kind:3,risk:-6}, flag:'reflection', after:'她握着方向盘，终于承认：这一路不该靠侥幸完成。'},
+            {title:'继续觉得“我车技还行”', desc:'道路开了，不代表自信可以无限加杠杆。', delta:{safety:-8,love:8,sense:-10,kind:-1,risk:11}, flag:'luckyThinking', after:'车轮压过残雪时轻轻一滑，Emily 立刻把这句话咽了回去。'},
+            {title:'到了 Toronto 后先向所有人道歉', desc:'把不完美的选择用真诚收束。', delta:{safety:7,love:3,sense:13,kind:9,risk:-7}, flag:'apologized', after:'她没有把这段路说成胜利，只说：我知道你们担心是对的。'}
+          ]
+        },
+        9: {
+          meta:'DAY 6 · Noon · Return Check', title:'三天后，回头补上感谢和复盘', weather:['雪停路清','车辆可用','反思补交'],
+          story:'三天后，Emily 回到曾经停留的地方，补上感谢、检查车辆，也补上自己前几天差一点缺席的理智。车还在，路也清了，但她已经不想再用惊险证明深情。',
+          quote:'Three days later, Emily came back to pick up her car. 这一版里，pick up 也可以理解为捡回一点判断力。',
+          choices:[
+            {title:'给帮助过她的人送感谢卡', desc:'不管是否掉沟，善意都值得被认真回应。', delta:{safety:5,love:0,sense:10,kind:18,risk:-6}, flag:'thankGift', after:'感谢卡交出去时，Emily 终于把这趟旅程从“我想见他”改写成“很多人帮我安全抵达”。'},
+            {title:'把应急包长期放进车里', desc:'成长不是一句话，而是一个以后还会执行的动作。', delta:{safety:14,love:-1,sense:15,kind:2,risk:-12}, flag:'emergencyKit', after:'手电、毯子、食物和充电宝被放进后备箱。Emily 的车终于不像恋爱脑移动仓库。'},
+            {title:'承诺以后优先查天气和交通', desc:'主题升华稳定、克制、不喊口号。', delta:{safety:9,love:-2,sense:16,kind:5,risk:-9}, flag:'promiseSafe', after:'她看着清理后的公路，明白“下次不会了”必须具体到下一次真的会查。'},
+            {title:'觉得这次也算顺利通关', desc:'侥幸心理复活，结尾扣点清醒度。', delta:{safety:-4,love:7,sense:-8,kind:-2,risk:8}, flag:'luckyThinking', after:'系统沉默两秒：顺利不是因为选择完美，而是因为坏结果没有发生。'}
+          ]
+        }
+      }
+    };
+
+    function hasFlag(...names) { return names.some(n => state && state.flags && state.flags[n]); }
+    function railBranchActive() {
+      return hasFlag('earlyTrain','trainDecision') && !hasFlag('regretDrive','taxiTemptation');
+    }
+    function roadReturnBranchActive() {
+      return hasFlag('roadReturn','waitDrive') && !hasFlag('tookTrain');
+    }
+    function safeStopBranchActive() {
+      return hasFlag('exitHighway','pulledOver','askedHelp','safeShelter') && !railBranchActive() && !roadReturnBranchActive() && !hasFlag('hardDrive','sunkCost');
+    }
+    function getActiveScene(idx = state.idx) {
+      if (roadReturnBranchActive() && alternativeScenes.roadReturn[idx]) return alternativeScenes.roadReturn[idx];
+      if (railBranchActive() && branchScenes.rail[idx]) return branchScenes.rail[idx];
+      if (safeStopBranchActive() && branchScenes.safeStop[idx]) return branchScenes.safeStop[idx];
+      return scenes[idx];
+    }
+    function normalizeFlags(flag) {
+      if (!flag) return;
+      state.flags[flag] = true;
+
+      // 反悔回公路线：买过火车票不等于永远锁死火车线。
+      if (['almostDriveAgain','taxiTemptation'].includes(flag)) {
+        state.flags.regretDrive = true;
+        delete state.flags.tookTrain;
+      }
+
+      // 明确重新选择火车：允许从“想开车”再回到铁路线。
+      if (['earlyTrain','trainDecision','tookTrain'].includes(flag)) {
+        delete state.flags.regretDrive;
+        delete state.flags.taxiTemptation;
+      }
+      if (flag === 'tookTrain' || flag === 'trainDecision') state.flags.tookTrain = true;
+      if (flag === 'earlyTrain') state.flags.railPlan = true;
+
+      // 夫妇建议坐火车的场景里，打电话/委托安排默认会走安全交通方案。
+      if (state.idx === 7 && ['calledBoyfriend','delegated'].includes(flag)) state.flags.tookTrain = true;
+
+      // “等拖车后继续开 / 等路开后自驾”进入专门的自驾收束分支，不再强行跳到火车车厢。
+      if ((state.idx === 7 && flag === 'driveAgain') || flag === 'waitDrive') {
+        state.flags.roadReturn = true;
+        delete state.flags.tookTrain;
+      }
+
+      if (['exitHighway','pulledOver','askedHelp','safeShelter'].includes(flag)) state.flags.safeShelter = true;
+      if (['hardDrive','sunkCost','ignoredWarning','fakeAgree','taxiTemptation'].includes(flag)) state.flags.roadDanger = true;
+    }
+
+    const achievementDefs = [
+      {id:'earlyTrain', name:'🚆 开局听劝', test:s=>s.flags.earlyTrain||s.flags.trainDecision},
+      {id:'kit', name:'🧰 应急包不是摆设', test:s=>s.flags.emergencyKit},
+      {id:'share', name:'📍 定位文学', test:s=>s.flags.sharedLocation},
+      {id:'warmth', name:'☕ 陌生人的热饮', test:s=>s.flags.acceptedHelp||s.flags.towAndTrain},
+      {id:'rail', name:'🎫 火车站清醒', test:s=>s.flags.tookTrain},
+      {id:'safeReport', name:'📞 报平安大师', test:s=>s.flags.reportedSafe},
+      {id:'thank', name:'💌 善意有回声', test:s=>s.flags.thankGift},
+      {id:'perfect', name:'📝 满分续写气质', test:s=>s.safety>=72&&s.sense>=70&&s.kind>=55&&s.risk<=48},
+      {id:'ditchQueen', name:'🕳️ 沟里女王', test:s=>s.risk>=82||s.flags.hardDrive&&s.flags.spamBoyfriend}
+    ];
+
+    const endings = [
+      {no:'01 / 12', title:'火车站清醒大女主', condition:s=>s.flags.tookTrain&&s.sense>=68&&s.risk<=45, text:'Emily 终于学会：真正的奔赴不是无视风险，而是带着脑子抵达。她在 Toronto 见到了男友，也在回程时见到了更成熟的自己。', advice:'这是最像高分续写的结局：情节顺、成长清楚、主题克制，安全和情感都落地。', essayEarly:[`The couple suggested Emily take the train to meet her boyfriend. In fact, Emily had already changed her plan before the storm grew worse, but when the train was delayed, doubt crept back into her mind. The kind couple she met in the waiting room gently advised her not to return to the road. Their words steadied her. Holding the warm drink they had given her, Emily stayed in the station and waited for the train instead of chasing a dangerous shortcut. When it finally moved toward Toronto, the snow outside looked less like romance and more like a warning she had wisely respected.`, `Three days later, Emily came back to pick up her car. It had remained safely in the station parking lot, covered only with a thin layer of snow. Her boyfriend came with her, carrying a thank-you card for the couple who had helped calm her in the waiting room. Emily checked the car, then looked at the cleared road with quiet relief. Nothing dramatic had happened, and that was exactly the point. She realized that a happy ending did not have to begin with danger. Sometimes, the best story was the one in which caution prevented the disaster before it could happen.`], essay:[`The couple suggested Emily take the train to meet her boyfriend. This time, instead of protesting, she lowered her eyes and nodded. The long night in the freezing car had washed away her stubborn confidence. The wife led her into their warm kitchen, while the husband checked the road reports and helped book the earliest ticket. When Emily finally reached the station, she held the thermos they had given her with both hands. Through the train window, the snow no longer looked romantic but solemn. She realized that love was not proved by recklessness, but protected by caution.`, `Three days later, Emily came back to pick up her car. Her boyfriend came with her, carrying a box of chocolates and a handwritten card for the couple. The car had been towed safely to their driveway, its dented side quietly reminding her of the mistake she had made. Emily thanked the couple with tears in her eyes and promised that she would never ignore a warning again. As she drove away on the cleared road, she felt grateful not only for being saved, but also for being taught how to arrive safely.`]},
+      {no:'02 / 12', title:'陌生人的壁炉', condition:s=>s.kind>=70&&s.flags.acceptedHelp, text:'这场暴雪最亮的不是圣诞灯，而是陌生夫妇递来的热饮和沙发。Emily 记住的不只是一次脱险，而是人和人之间未经预约的善意。', advice:'偏温情向结局，适合把续写主题落在 kindness of strangers。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Still shivering, Emily hesitated for a moment, but the warmth of their little farmhouse slowly steadied her. The wife wrapped another blanket around her shoulders and placed a mug of tea in her hands, while the husband called the station to check the schedule. Their kindness was quiet and practical, asking for nothing in return. When they drove her to the platform, Emily looked back through the falling snow, deeply moved. The journey to Toronto would continue, but it had already become a story of strangers' generosity.`, `Three days later, Emily came back to pick up her car. Before looking at the vehicle, she went straight to the couple's door with a Christmas basket and a letter of thanks. The car had scratches and a cracked light, yet she hardly noticed them at first. What stayed in her mind was the couch they had offered, the tea they had made, and the calm voices that had carried her through fear. Waving goodbye, Emily understood that the coldest night of her life had also revealed the warmest side of humanity.`]},
+      {no:'03 / 12', title:'满分续写安全教育片', condition:s=>s.safety>=72&&s.sense>=72&&s.kind>=48, text:'Emily 安全抵达、真诚反思、回头感谢，整篇故事像阅卷老师梦里出现的答案：合理、完整、自然、升华不过度。', advice:'范文气质很稳，但缺点是过于稳健，少了一点抓马。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily accepted the advice at once, ashamed that she had refused so many safer choices before. At their house, she called her family first, apologizing for making them worry, and then told her boyfriend she would arrive by train. His relieved voice made her eyes fill with tears. The couple prepared a simple breakfast, contacted a towing company, and drove her to the station. Sitting in the carriage, Emily watched the white fields pass by and repeated silently that arriving safely mattered more than arriving dramatically.`, `Three days later, Emily came back to pick up her car. With her boyfriend beside her, she visited the couple again and gave them a thank-you card she had written on the train. The car was damaged, but repairable; her pride had been damaged too, but perhaps in a useful way. Emily thanked them sincerely and promised to keep emergency supplies in her car from then on. When she finally turned onto the clear highway, she felt that the storm had given her a painful but precious lesson: love should guide people home, not lead them into danger.`]},
+      {no:'04 / 12', title:'沟里圣诞特辑', condition:s=>s.risk>=82&&s.safety<=35, text:'Emily 用行动证明了：暴雪预警不是氛围道具，浅沟也不是浪漫布景。故事成功变得惊险，但读者很难相信她真的学会了。', advice:'现实中千万别走这个线；作文里也容易被判人物成长不足。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily, however, looked anxiously toward the ditch and insisted that she should wait for the car. The couple tried to persuade her gently, reminding her that the roads were still unsafe, but fear and stubbornness mixed inside her. She spent hours at their house, calling towing services and pacing beside the window. By the time she finally agreed to take the train, she was exhausted and pale. On the way to the station, she could not stop thinking how close her foolish decision had come to becoming a tragedy.`, `Three days later, Emily came back to pick up her car. The vehicle had been pulled out, but its front bumper was badly bent and one wheel needed replacing. Standing beside it, Emily felt a chill that had nothing to do with the weather. Her boyfriend helped settle the towing arrangements, while she apologized again and again to the couple who had sheltered her. This time, her promise to listen to warnings was not a polite sentence for the ending. It came from the memory of darkness, cold, and the terrifying silence of a dead phone.`]},
+      {no:'05 / 12', title:'男友全责背锅文学', condition:s=>s.love>=88&&s.sense<=38, text:'Emily 把每一次危险都翻译成爱情的重量，把每一次劝告都听成对浪漫的嫉妒。最后男友成为全篇最大冤种。', advice:'好笑但不高分，因为主题会从“安全与成长”跑偏到“恋爱脑批判大会”。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily agreed, but even as she thanked them, she kept repeating that she had only wanted to see him. In the warm car on the way to the station, she turned the accident into a dramatic proof of love, as if the blizzard itself had been an obstacle in a romance. The couple listened kindly, though the wife reminded her that people who loved her would never want her to risk her life. Emily smiled, but the lesson had not yet fully reached her heart.`, `Three days later, Emily came back to pick up her car. Her boyfriend handled most of the phone calls with the towing company, and Emily almost let herself believe that the whole matter was just a frightening adventure. Then she saw the deep mark along the car door and fell silent. The couple's calm faces, her family's worried messages, and her boyfriend's trembling voice all returned to her at once. She finally understood that love could not be an excuse for ignoring common sense. Taking his hand, she promised to become braver in a quieter, wiser way.`]},
+      {no:'06 / 12', title:'跑题炫技雪景散文', condition:s=>s.sense<45&&s.love>=75&&s.risk<82, text:'雪写得很美，风写得很猛，眼泪写得很晶莹，但 Emily 的脑子没有明显回归。阅卷老师看完：语言不错，剧情呢？', advice:'适合提醒自己：续写不是散文大赛，情节合理比辞藻更重要。', essay:[`The couple suggested Emily take the train to meet her boyfriend. For a while, Emily could only stare at the snow-covered road, struck by its strange beauty. The trees stood silver and still, and the morning light made the storm seem almost peaceful. Yet the wife's gentle voice brought her back from this dreamy picture to the plain truth: the roads were dangerous, and her car was not worth another risk. Emily agreed at last. On the train, she watched the white landscape unfold like a painting, but this time she saw warning beneath its beauty.`, `Three days later, Emily came back to pick up her car. The sky was clear, and sunlight glittered on the fields as if the storm had never been cruel. She almost wanted to describe it as magical, but the sight of her damaged car stopped her. Beauty, she realized, could hide danger when one refused to look carefully. She thanked the couple for helping her see beyond her own romantic imagination. Driving away slowly, Emily carried with her not only a memory of snow, but a clearer understanding that wisdom must stand beside emotion.`]},
+      {no:'07 / 12', title:'普通但稳的 Christmas', condition:s=>s.safety>=62&&s.risk<=58, text:'没有大彻大悟，也没有极限翻车。Emily 见到了男友，取回了车，也终于愿意在下次出门前看一眼天气预报。', advice:'中上结局，胜在合理；如果想更像范文，需要加强感谢和反思。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily was still worried about the car, but she accepted their advice after a brief hesitation. The couple helped her contact a towing company, gave her something warm to drink, and drove her to the nearest station. She called her boyfriend from the waiting room, explaining everything in a small, embarrassed voice. He sounded relieved rather than disappointed. By the time the train started moving toward Toronto, Emily felt tired but safe, and the fear of the previous night slowly turned into quiet gratitude.`, `Three days later, Emily came back to pick up her car. The damage was not serious, and the couple had kept an eye on it until the tow truck arrived. Emily brought a simple thank-you card and apologized for the trouble she had caused. The couple only smiled and told her to drive carefully next time. On the way back, Emily kept her speed low and checked the weather twice. Nothing extraordinary happened, yet that was exactly what made the trip meaningful. She had learned an ordinary but important lesson: safety should never be treated as optional.`]},
+      {no:'08 / 12', title:'被家庭群预言的一生', condition:s=>s.flags.fakeAgree||s.flags.blockedForecast, text:'家人朋友的每一句“别去”都在现实中逐字应验。Emily 终于明白，亲友不是剧情反派，他们只是提前读过天气预报。', advice:'这个结局很有黑色幽默感，适合做网页小游戏，不适合现实体验。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily lowered her head, remembering every message she had dismissed before leaving Montreal. Her mother's anxious warnings, her friend's practical advice, and even the weather forecast had all sounded exaggerated then. Now, sitting in a stranger's warm kitchen with frozen hands, she knew they had been right. She accepted the train ticket arrangement without argument. As the couple drove her to the station, Emily sent her family a short message: I am safe, and you were right. It was the hardest sentence of the journey.`, `Three days later, Emily came back to pick up her car. Her family group chat was still full of concern, but no one scolded her. That kindness made her feel even more ashamed. She thanked the couple, checked the repaired car, and stood for a moment beside the road where the snow had nearly trapped her for much longer. The warning signs now looked painfully clear. When she finally drove away, Emily did not feel defeated by having been wrong. Instead, she felt lucky that the people who loved her had tried so hard to be heard.`]},
+      {no:'09 / 12', title:'VIA Rail 代言人', condition:s=>s.flags.earlyTrain&&s.flags.tookTrain&&s.risk<=35, text:'Emily 从一开始就选择火车，于是全篇最大冲突被她亲手剪掉。没有沟，没有惊魂夜，只有安全抵达和一张值得报销的车票。', advice:'现实最佳，作文未必最戏剧，因为少了原题要求的被困与救助。', essay:[`The couple suggested Emily take the train to meet her boyfriend. In truth, Emily had already begun to trust that idea, because the night in the car had shown her how fragile her plan had been. The couple helped her buy the ticket and packed her gifts into an old suitcase so she would not have to carry everything in her arms. At the station, Emily thanked them again, promising to return for the car when the roads were clear. The train pulled out steadily, and she felt grateful for a safe way forward.`, `Three days later, Emily came back to pick up her car. The tow truck had already moved it from the ditch, and the damage was lighter than she had feared. Her boyfriend accompanied her, and together they visited the couple with a small gift and sincere thanks. Emily admitted that taking the train had saved not only her holiday, but possibly her life. As they left, she looked at the quiet tracks in the distance and smiled. From then on, a train ticket would never seem like a compromise to her, but a wise choice.`]},
+      {no:'10 / 12', title:'小作文之王', condition:s=>s.flags.reflection&&s.sense>=60, text:'Emily 在寒夜里写下反思，又在结尾把感激和成长写完整。她不仅活过了暴雪，还活成了续写范文。', advice:'这个结局语言发挥空间很大，但要小心别把反思写成口号。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily accepted, but before leaving their house, she asked for a few minutes alone. Sitting near the window, she wrote down what the night had taught her: warnings were not obstacles, and love should not demand danger as proof. The wife read her face and quietly placed a hand on her shoulder. Later, at the station, Emily called her parents and apologized. The train ride to Toronto felt different from the journey she had imagined, but it carried her toward both reunion and reflection.`, `Three days later, Emily came back to pick up her car. She brought the couple a letter in which she had described their kindness more carefully than any message could. The car was waiting outside, scarred but safe, and Emily touched the cold door with mixed feelings. She thanked them not only for shelter and tea, but for giving her a chance to learn before it was too late. As she drove away, she knew the story would stay with her. It was no longer about reaching her boyfriend, but about becoming responsible enough to love well.`]},
+      {no:'11 / 12', title:'朋友圈灾难公关', condition:s=>s.flags.postedRomance||s.flags.postedBlizzardLove, text:'Emily 的动态很感人，评论区也很热闹：有人祝福，有人担心，还有人问她为什么不坐火车。流量到手，理智欠费。', advice:'适合调侃“为爱奔赴”人设，但主题会比较尖锐。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily agreed, though part of her still wanted to turn the whole experience into a dramatic Christmas story. On the train, she nearly posted a picture with the caption, Nothing can stop love. Then she paused, remembering the cold car, the dead phone, and the fear she had felt in the ditch. Instead, she sent private messages to her family, her boyfriend, and the couple, saying she was safe. For once, she chose gratitude over performance, and honesty over a romantic image.`, `Three days later, Emily came back to pick up her car. She saw the scraped paint and understood how misleading a cheerful post would have been. The couple welcomed her with the same quiet kindness, and she thanked them without trying to make the story sound prettier than it was. Her boyfriend helped carry the gifts, but Emily handled the apologies herself. Before leaving, she promised that next time she would respect warnings instead of turning risk into content. The storm had taught her that some moments should be remembered humbly, not advertised proudly.`]},
+      {no:'12 / 12', title:'雪停之后，脑子回来了', condition:s=>true, text:'暴雪过去，车被拖出，Emily 也从自己的执念里慢慢走出来。她仍然爱着该爱的人，但不再用危险证明深情。', advice:'默认成长结局：稳妥、完整、适合改成正式续写。', essay:[`The couple suggested Emily take the train to meet her boyfriend. Emily looked at the snowy road and finally nodded. She was still frightened, still embarrassed, and still eager to reach Toronto, but the night in the ditch had changed something in her. The couple took her home, warmed her with tea, and helped arrange both the train ticket and the towing plan. When she called her boyfriend, his relieved voice made her realize how much worry her stubbornness had caused. The train carried her through the white countryside, and her heart grew calmer with every mile.`, `Three days later, Emily came back to pick up her car. The storm was over, but the lesson remained. She found the car parked safely near the couple's house and thanked them with a small gift and a long, sincere hug. Her boyfriend stood beside her, saying little, because the important words had to come from Emily herself. She promised to prepare better, listen sooner, and never confuse courage with carelessness again. As they waved goodbye, she understood that love had not been weakened by caution. It had become warmer, steadier, and wiser.`]}
+    ];
+
+    const randomEvents = [
+      {text:'路边电子牌闪过 BLIZZARD WARNING，Emily 假装只看见了 WARNING 里的 “WAR”：为爱开战。', delta:{love:2,sense:-2,risk:2}},
+      {text:'男友发来一句 “Please be safe.” 恋爱脑短暂降低，安全值上升。', delta:{safety:3,love:-1,sense:2,risk:-2}},
+      {text:'车窗外白茫茫一片，像被阅卷老师用修正带涂掉的危险意识。', delta:{risk:3}},
+      {text:'家庭群又弹出 18 条消息，Emily 的理智值被强行充值。', delta:{sense:3,love:-1,risk:-1}},
+      {text:'车载导航沉默了三秒，仿佛也在思考这篇续写还能不能救。', delta:{sense:1,risk:2}},
+      {text:'一位陌生司机慢慢驶过，给了她一个“你真的还要继续吗”的眼神。', delta:{sense:2,kind:1,risk:-1}},
+      {text:'雪突然小了一点，Emily 的错误自信开始反弹。', delta:{love:2,sense:-2,risk:2}},
+      {text:'她想到男友家人的圣诞晚餐，又想到自己可能连晚餐前菜都到不了。', delta:{sense:3,love:-2,safety:1}}
+    ];
+
+    let state;
+    function newState(mode='normal') {
+      state = { idx:0, safety:55, love:75, sense:28, kind:18, risk:42,  flags:{}, log:[], selectedIndex:null, unlocked: JSON.parse(localStorage.getItem('emilyAchievements')||'{}') };
+      if (mode === 'bad') Object.assign(state, { safety:38, love:92, sense:13, kind:12, risk:64,  flags:{ignoredWarning:true, postedRomance:true} });
+      render();
+      $('game').scrollIntoView({behavior:'smooth'});
+    }
+    function applyDelta(delta) { Object.keys(delta).forEach(k => state[k] = clamp((state[k]||0)+delta[k])); }
+    function effectSymbol(v) {
+      if (!v) return '0';
+      const n = Math.abs(v) >= 14 ? 3 : Math.abs(v) >= 7 ? 2 : 1;
+      return (v > 0 ? '+' : '-').repeat(n);
+    }
+    function randomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function rollOne(v) {
+      if (!v) return 0;
+      const a = Math.abs(v);
+      const range = a >= 14 ? [14,20] : a >= 7 ? [7,13] : [1,6];
+      return (v > 0 ? 1 : -1) * randomInt(range[0], range[1]);
+    }
+    function rollDelta(delta) {
+      const out = {};
+      Object.keys(delta).forEach(k => out[k] = rollOne(delta[k]));
+      return out;
+    }
+    function impactHTML(delta) {
+      return metricOrder.map(k => {
+        const v = delta[k] || 0;
+        const cls = v === 0 ? 'neutral' : (v > 0 ? (k==='risk'?'bad':'good') : (k==='risk'?'good':'bad'));
+        return `<span class="delta ${cls}">${labels[k]} ${effectSymbol(v)}</span>`;
+      }).join('');
+    }
+    function renderStats() {
+      const map = [['Safety','safety'],['Love','love'],['Sense','sense'],['Kind','kind'],['Risk','risk']];
+      map.forEach(([cap,k]) => { $('v'+cap).textContent = state[k]; $('b'+cap).style.width = state[k]+'%'; });
+      $('dayPill').textContent = `幕 ${String(Math.min(state.idx+1, scenes.length)).padStart(2,'0')} / ${scenes.length}`;
+    }
+    function renderAchievements() {
+      achievementDefs.forEach(a => { if (a.test(state)) state.unlocked[a.id] = true; });
+      localStorage.setItem('emilyAchievements', JSON.stringify(state.unlocked));
+      $('achievements').innerHTML = achievementDefs.map(a => `<span class="ach ${state.unlocked[a.id]?'on':''}">${a.name}</span>`).join('');
+    }
+    function renderLog() {
+      $('logList').innerHTML = state.log.length ? state.log.slice().reverse().map(item => `<div class="logItem"><strong>${item.title}</strong><br>${item.text}</div>`).join('') : '<div class="logItem">还没有流水账。Emily 正在危险边缘构思第一句。</div>';
+    }
+    function render() {
+      renderStats(); renderAchievements(); renderLog();
+      const scene = getActiveScene(state.idx);
+      $('sceneMeta').textContent = scene.meta;
+      $('sceneTitle').textContent = scene.title;
+      $('storyText').textContent = scene.story;
+      $('quoteBox').textContent = scene.quote;
+      $('weatherTags').innerHTML = scene.weather.map(w=>`<span>${w}</span>`).join('');
+      $('choices').innerHTML = scene.choices.map((c,i)=>`<button class="choice" data-i="${i}"><h4>${c.title}</h4><p>${c.desc}</p><div class="impact">${impactHTML(c.delta)}</div></button>`).join('');
+      [...document.querySelectorAll('.choice')].forEach(btn => btn.addEventListener('click', () => choose(Number(btn.dataset.i))));
+      $('afterAction').classList.remove('show'); $('nextRow').classList.remove('show');
+      state.selectedIndex = null;
+      $('nextBtn').textContent = state.idx >= scenes.length - 1 ? '结算本局' : '结算并进入下一幕';
+    }
+    function choose(i) {
+      state.selectedIndex = i;
+      const scene = getActiveScene(state.idx); const c = scene.choices[i];
+      [...document.querySelectorAll('.choice')].forEach((btn, idx) => btn.classList.toggle('selected', idx === i));
+      $('afterTitle').textContent = '已预选：' + c.title;
+      $('afterText').textContent = '你还可以在本幕内重新选择。只有点击“' + (state.idx >= scenes.length - 1 ? '结算本局' : '结算并进入下一幕') + '”后，状态分、随机事件和流水账才会正式结算。';
+      $('afterAction').classList.add('show'); $('nextRow').classList.add('show');
+    }
+    function commitChoice() {
+      if (state.selectedIndex === null) {
+        $('afterTitle').textContent = '请先选择一个选项';
+        $('afterText').textContent = '现在只是预选阶段，选中一个选项后再点击下一幕，系统才会结算状态分。';
+        $('afterAction').classList.add('show');
+        return false;
+      }
+      const scene = getActiveScene(state.idx); const c = scene.choices[state.selectedIndex];
+      const rolled = rollDelta(c.delta); applyDelta(rolled); normalizeFlags(c.flag);
+      let evt = randomEvents[Math.floor(Math.random()*randomEvents.length)];
+      if (Math.random() > .22) applyDelta(evt.delta); else evt = {text:'本幕没有额外事件。雪很安静，像阅卷老师看完一个合理情节后的沉默。', delta:{}};
+      const rolledText = metricOrder.map(k => `${labels[k]}${rolled[k] > 0 ? '+' : ''}${rolled[k] || 0}`).join('，');
+      state.log.push({title:`${scene.meta}｜${c.title}`, text:`${c.after} 额外事件：${evt.text}｜本幕结算：${rolledText}`});
+      state.selectedIndex = null;
+      renderStats(); renderAchievements(); renderLog();
+      return true;
+    }
+    function nextScene() {
+      if (!commitChoice()) return;
+      if (state.idx >= scenes.length - 1) { showEnding(false); return; }
+      state.idx += 1; render(); window.scrollTo({ top: $('game').offsetTop - 72, behavior:'smooth'});
+    }
+    function pickEnding() { return endings.find(e => e.condition(state)); }
+    function showEnding(peek=false) {
+      const e = pickEnding();
+      $('endingNo').textContent = (peek?'当前倾向 · ':'最终') + '结局 ' + e.no;
+      $('endingTitle').textContent = e.title;
+      $('endingText').textContent = e.text;
+      $('endingAdvice').textContent = e.advice;
+      $('finalStats').innerHTML = [
+        ['安全值',state.safety],['恋爱脑',state.love],['理智值',state.sense],['善意值',state.kind],['事故风险',state.risk]
+      ].map(([k,v])=>`<div class="finalStat"><span>${k}</span><strong>${v}</strong></div>`).join('');
+      const essay = (state.flags.earlyTrain && e.essayEarly) ? e.essayEarly : e.essay;
+      if (essay && essay.length >= 2) {
+        $('endingEssay').innerHTML = `<h3>对应结局参考范文</h3><p>${essay[0]}</p><p>${essay[1]}</p>`;
+      } else {
+        $('endingEssay').innerHTML = '<h3>对应结局参考范文</h3><div class="essayHint">本结局暂无范文。</div>';
+      }
+      $('modalMask').classList.add('show');
+    }
+
+    $('nextBtn').addEventListener('click', nextScene);
+    $('restartSide').addEventListener('click', ()=>newState());
+    $('restartTop').addEventListener('click', ()=>newState());
+    $('restartModal').addEventListener('click', ()=>{ $('modalMask').classList.remove('show'); newState(); });
+    $('closeModal').addEventListener('click', ()=>$('modalMask').classList.remove('show'));
+    $('fastBad').addEventListener('click', ()=>newState('bad'));
+    $('clearSave').addEventListener('click', ()=>{ localStorage.removeItem('emilyAchievements'); newState(); });
+    $('clearSaveSide').addEventListener('click', ()=>{ localStorage.removeItem('emilyAchievements'); newState(); });
+    newState();
+  </script>
+</body>
+</html>
